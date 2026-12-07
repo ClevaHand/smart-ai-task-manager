@@ -1,0 +1,241 @@
+task,category,priority
+Submit my Python assignment tomorrow,Education,High
+Turn in the calculus homework before midnight,Education,High
+Finish the term paper due tonight,Education,High
+Prepare for the final exam in two days,Education,High
+Upload the lab report before class today,Education,High
+Complete the research proposal by the deadline,Education,High
+Send the revised dissertation chapter immediately,Education,High
+Register for exams before enrollment closes,Education,High
+Hand in the overdue history essay,Education,High
+Complete the graded chemistry quiz tomorrow,Education,High
+Study machine learning,Education,Medium
+Read the next chapter for class this week,Education,Medium
+Review lecture notes for the statistics quiz,Education,Medium
+Practice algebra problems for the upcoming test,Education,Medium
+Draft an outline for the semester essay,Education,Medium
+Revise vocabulary for Spanish class,Education,Medium
+Study Python functions for the programming course,Education,Medium
+Work through the physics practice worksheet,Education,Medium
+Meet my study group to prepare for the exam,Education,Medium
+Review the reading list for next week's seminar,Education,Medium
+Organize old lecture notes when I have time,Education,Low
+Browse optional online courses,Education,Low
+Explore some extra science reading,Education,Low
+Archive graded assignments from last semester,Education,Low
+Watch an optional documentary for class,Education,Low
+Sort old practice worksheets for reference,Education,Low
+Browse the library for an interesting textbook,Education,Low
+Update my list of books to study someday,Education,Low
+Try a bonus coding exercise for fun,Education,Low
+Clean out my old school binder,Education,Low
+Resolve the production outage immediately,Work,High
+Send the client proposal before today's deadline,Work,High
+Submit the payroll approval by noon,Work,High
+Fix the payment bug before the release tonight,Work,High
+Prepare slides for the board meeting tomorrow,Work,High
+Respond to the escalated customer complaint today,Work,High
+Deliver the overdue project report to my manager,Work,High
+Restore the company website after the server crash,Work,High
+Send the contract for signature before the offer expires,Work,High
+Finish the audit report due tomorrow,Work,High
+Prepare an agenda for the team meeting,Work,Medium
+Draft the next project milestone plan,Work,Medium
+Review the pull request this week,Work,Medium
+Follow up with the client on project feedback,Work,Medium
+Update project tickets for the next sprint,Work,Medium
+Schedule a check-in with my manager,Work,Medium
+Write documentation for the new API endpoint,Work,Medium
+Prepare a draft of the monthly sales report,Work,Medium
+Review the proposal before the team discussion,Work,Medium
+Test the new dashboard before the sprint review,Work,Medium
+Archive old client folders when time allows,Work,Low
+Browse optional conference sessions for the team,Work,Low
+Tidy up completed tickets in the project backlog,Work,Low
+Update my email signature someday,Work,Low
+Sort vendor contacts for future reference,Work,Low
+Collect ideas for the next office social,Work,Low
+Clean up old presentation templates at work,Work,Low
+Read the optional company newsletter,Work,Low
+Reorganize bookmarks for developer tools,Work,Low
+Clear old drafts from my work inbox,Work,Low
+Pay the electricity bill before disconnection,Personal,High
+Pick up my child from school today,Personal,High
+Renew my passport before tomorrow's flight,Personal,High
+Call the plumber now about the burst pipe,Personal,High
+Pay the overdue rent before the cutoff,Personal,High
+Find emergency childcare for tomorrow morning,Personal,High
+Reschedule my flight before the cancellation deadline,Personal,High
+Replace the broken lock on my front door today,Personal,High
+Contact the landlord about the flooding immediately,Personal,High
+Submit my tax return before midnight,Personal,High
+Buy groceries for the week,Personal,Medium
+Schedule an oil change for the car,Personal,Medium
+Plan meals and shopping for the weekend,Personal,Medium
+Call my sister to arrange the family dinner,Personal,Medium
+Set a budget for next month's expenses,Personal,Medium
+Pick up the package from the post office this week,Personal,Medium
+Book a hotel for the family trip,Personal,Medium
+Do laundry before the weekend,Personal,Medium
+Compare internet plans before the contract renewal,Personal,Medium
+Schedule a repair for the washing machine,Personal,Medium
+Organize project files,Personal,Low
+Sort holiday photos into albums,Personal,Low
+Rearrange the books on my shelf whenever,Personal,Low
+Browse paint colors for the living room,Personal,Low
+Organize personal files on my computer,Personal,Low
+Make a playlist for the trip,Personal,Low
+Clear old recipes from my bookmarks,Personal,Low
+Look up ideas for decorating my desk,Personal,Low
+Sort through spare cables in the drawer,Personal,Low
+Browse gift ideas for the holidays,Personal,Low
+Refill my prescription before it runs out today,Health,High
+Call the dentist immediately about severe tooth pain,Health,High
+Book the follow-up appointment before the referral expires,Health,High
+Pick up my essential medication before the pharmacy closes,Health,High
+Confirm tomorrow's surgery appointment with the clinic,Health,High
+Arrange transport for my hospital appointment tomorrow,Health,High
+Replace the broken blood glucose monitor today,Health,High
+Send the lab results to my doctor before tonight,Health,High
+Reschedule the urgent specialist appointment,Health,High
+Collect the prescription that the clinic needs me to start today,Health,High
+Book a routine dental cleaning this month,Health,Medium
+Plan my exercise sessions for the week,Health,Medium
+Schedule an annual checkup with my doctor,Health,Medium
+Call the pharmacy to ask about renewing a prescription next week,Health,Medium
+Track my daily water intake,Health,Medium
+Prepare questions for my next therapy appointment,Health,Medium
+Plan a walking schedule to improve my fitness,Health,Medium
+Log my sleep hours for the next week,Health,Medium
+Schedule a routine vision exam,Health,Medium
+Set a reminder for my weekly physiotherapy exercises,Health,Medium
+Browse running shoes for a future fitness goal,Health,Low
+Organize my old workout logs,Health,Low
+Read an optional article about sleep habits,Health,Low
+Try a new stretching video sometime,Health,Low
+Browse meditation podcasts for later,Health,Low
+Sort old health and wellness receipts,Health,Low
+Save some healthy snack recipes for another day,Health,Low
+Set aside sports clothes to donate whenever,Health,Low
+Look up possible yoga classes for someday,Health,Low
+Archive past fitness challenge notes,Health,Low
+Submit the graded programming assignment by midnight,Education,High
+Upload my university essay before the submission portal closes,Education,High
+Complete the overdue maths homework,Education,High
+Study for the calculus exam tomorrow morning,Education,High
+Hand in the final chemistry lab assignment tonight,Education,High
+Take the online course exam before the timer expires,Education,High
+Email my professor about the missing exam grade today,Education,High
+Submit my thesis revisions to the university by Friday's cutoff,Education,High
+Pay the course registration fee before losing my seat,Education,High
+Finish the class group presentation before tomorrow morning,Education,High
+Read chapter three for my history seminar,Education,Medium
+Review calculus notes before the next lecture,Education,Medium
+Practice Python loops for my programming course,Education,Medium
+Start the first draft of my English class essay,Education,Medium
+Review my chemistry homework with a classmate,Education,Medium
+Make flashcards for my college biology exam,Education,Medium
+Schedule office hours with my professor this week,Education,Medium
+Work through the statistics course examples,Education,Medium
+Read the assignment brief for my sociology class,Education,Medium
+Practice coding the examples from the machine learning lecture,Education,Medium
+File old graded essays from university,Education,Low
+Browse optional course electives for next year,Education,Low
+Organize my school notes by syllabus topic,Education,Low
+Watch an extra calculus lecture out of curiosity,Education,Low
+Save a list of beginner programming textbooks to browse later,Education,Low
+Tidy the folders for finished university classes,Education,Low
+Read the optional chapter after finishing the coursework,Education,Low
+Browse a few machine learning lectures for fun,Education,Low
+Recycle last semester's course handouts,Education,Low
+Archive old Python assignments for future reference,Education,Low
+Fix the checkout outage before the client demo today,Work,High
+Send the final sales contract before the client's deadline,Work,High
+Respond to a critical production alert immediately,Work,High
+Complete the overdue employee payroll report,Work,High
+Restore access to the company server before the team meeting,Work,High
+Ship the urgent customer bug fix before close of business,Work,High
+Submit the company budget to my manager before noon,Work,High
+Finish the client presentation due tomorrow,Work,High
+Escalate the stalled production deployment to the on-call team now,Work,High
+Approve the supplier invoice before payroll closes,Work,High
+Groom the product backlog before sprint planning,Work,Medium
+Draft the client status report for next week's meeting,Work,Medium
+Review a teammate's code changes before merging,Work,Medium
+Prepare the sales forecast with my manager,Work,Medium
+Send meeting notes and action items to the project team,Work,Medium
+Plan the next software release with the engineering team,Work,Medium
+Document the onboarding steps for new employees,Work,Medium
+Update the customer support tickets this week,Work,Medium
+Write requirements for the next product feature,Work,Medium
+Schedule a project demo with our client,Work,Medium
+Archive project reports from the old team drive,Work,Low
+Browse professional conference talks for the engineering team,Work,Low
+Clean up the completed sprint tickets in the backlog,Work,Low
+Tidy the folder of work meeting notes,Work,Low
+Update the layout of the company slide template someday,Work,Low
+Browse office desk accessories when I have spare time,Work,Low
+Save ideas for a future team newsletter,Work,Low
+Sort old business cards from client meetings,Work,Low
+Skim the company's optional training videos,Work,Low
+Archive old versions of the release checklist,Work,Low
+Pay the water bill before service gets cut off,Personal,High
+Pick up my child before daycare closes today,Personal,High
+Call the landlord tonight about water leaking into my room,Personal,High
+Replace the lost keys before I leave for the airport tomorrow,Personal,High
+Pay the rent today to avoid a late fee,Personal,High
+Arrange a ride home for my stranded sister now,Personal,High
+Finish the visa paperwork before tomorrow's flight,Personal,High
+Call an electrician today about the smoking outlet at home,Personal,High
+Make the overdue car insurance payment before coverage lapses,Personal,High
+Buy the train ticket before the last departure tonight,Personal,High
+Do a grocery run for weekend meals,Personal,Medium
+Wash and fold clothes for the week,Personal,Medium
+Schedule a mechanic to service the car next week,Personal,Medium
+Plan my monthly rent and grocery budget,Personal,Medium
+Book a table for my family's Sunday lunch,Personal,Medium
+Pick up my online shopping order this week,Personal,Medium
+Check which documents I need for my passport application,Personal,Medium
+Set up an automatic payment for the household electricity bill,Personal,Medium
+Make a shopping list for the kitchen,Personal,Medium
+Arrange a time for the landlord to inspect the apartment,Personal,Medium
+Sort family photos from last year's holiday,Personal,Low
+Create a playlist for my next road trip,Personal,Low
+Rearrange the furniture in my spare room when I feel like it,Personal,Low
+Browse ideas for painting the apartment one day,Personal,Low
+Sort the cables and chargers in my desk drawer,Personal,Low
+Try a new hobby project at home sometime,Personal,Low
+Update my personal bookmarks for future holidays,Personal,Low
+Put the old family videos into year folders,Personal,Low
+Save furniture ideas for my living room,Personal,Low
+Sort the books in my personal collection by genre,Personal,Low
+Get my insulin prescription from the pharmacy before it closes,Health,High
+Call the clinic today about the urgent blood test appointment,Health,High
+Pick up the medication before missing tonight's dose,Health,High
+Contact my doctor immediately about the pharmacy recall,Health,High
+Confirm the last available hospital appointment for tomorrow,Health,High
+Send my insurance details to the clinic before tomorrow's surgery,Health,High
+Renew my daily medication prescription before the last tablet,Health,High
+Call the dentist now about the broken tooth,Health,High
+Return the doctor's call about my lab results before closing,Health,High
+Book the doctor follow-up before the urgent referral lapses,Health,High
+Schedule a routine checkup with the family doctor,Health,Medium
+Arrange my next physiotherapy visit this month,Health,Medium
+Log the exercises from my physical therapy plan,Health,Medium
+Plan three workouts for the coming week,Health,Medium
+Prepare my symptom notes for the clinic appointment,Health,Medium
+Book an eye exam with the optometrist,Health,Medium
+Ask the pharmacist about my next prescription refill,Health,Medium
+Schedule a dental cleaning for later this month,Health,Medium
+Keep a record of my sleep before the doctor visit,Health,Medium
+Set reminders to take my daily medication,Health,Medium
+Sort old clinic appointment cards when there's time,Health,Low
+Browse beginner workout apps to try someday,Health,Low
+File old pharmacy receipts for reference,Health,Low
+Look through articles about meditation for later,Health,Low
+Save some new stretching exercises for a future workout,Health,Low
+Organize photos of my old fitness tracker screens,Health,Low
+Compare yoga mats for a class I might join someday,Health,Low
+Browse running routes for a future exercise routine,Health,Low
+Make a playlist for optional relaxation exercises,Health,Low
+Archive my past workout plans and fitness goals,Health,Low

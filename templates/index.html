@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% from 'fields.html' import task_fields %}
+{% block header %}<a class="header-link" href="#tasks">My tasks</a>{% endblock %}
+{% block content %}
+<section class="intro">
+  <div>
+    <p class="date-line">{{ today_label }}</p>
+    <h1>Task dashboard</h1>
+    <p class="subhead">Capture what needs doing. See what to tackle next.</p>
+  </div>
+  <a href="#task-title" class="button primary">+ New task</a>
+</section>
+
+<section class="stats" aria-label="Task summary">
+  {% for label, value, icon, tone in [
+    ('Total tasks', total, '≡', 'violet'), ('In progress', active, '◷', 'blue'),
+    ('Due today', due_today, '◈', 'amber'), ('Completed', completed, '✓', 'green')
+  ] %}
+    <div class="stat">
+      <span class="stat-icon {{ tone }}" aria-hidden="true">{{ icon }}</span>
+      <div><p>{{ label }}</p><strong>{{ value }}</strong></div>
+    </div>
+  {% endfor %}
+</section>
+
+<div class="workspace">
+  <section class="panel compose" aria-labelledby="compose-heading">
+    <div class="section-heading">
+      <span class="section-icon" aria-hidden="true">✦</span>
+      <div><h2 id="compose-heading">Add a task</h2><p>Get a suggested category, priority and deadline.</p></div>
+    </div>
+    <form action="{{ url_for('create_task') }}" method="post" id="task-form" data-preview-url="{{ url_for('preview') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="task-title">What do you need to do?</label>
+      <textarea name="title" id="task-title" rows="2" required maxlength="{{ max_title }}" placeholder="e.g. Submit my Python assignment tomorrow"></textarea>
+      <details class="options" id="task-options">
+        <summary>Task details</summary>
+        {{ task_fields(categories, priorities) }}
+        <label class="checkbox-label"><input type="checkbox" name="no_deadline" value="1"> No deadline</label>
+      </details>
+      <p id="prediction" class="prediction" role="status" hidden></p>
+      <div class="form-actions">
+        <button type="button" id="preview" class="button secondary" hidden><span aria-hidden="true">✧</span> Analyze task</button>
+        <button type="submit" class="button primary">Add task <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </section>
+
+  <aside class="focus" aria-labelledby="focus-title">
+    <span class="focus-icon" aria-hidden="true">✦</span>
+    <h2 id="focus-title">Recommended next</h2>
+    {% if focus %}
+      <a class="focus-task" href="{{ url_for('dashboard') }}#task-{{ focus.id }}">{{ focus.title }}</a>
+    {% endif %}
+    <p>{{ reason }}</p>
+    {% if not total %}
+      <div class="examples" id="examples" hidden>
+        <span>Try an example</span>
+        <button type="button" data-example="Submit my Python assignment tomorrow">Python assignment <span aria-hidden="true">↗</span></button>
+        <button type="button" data-example="Study machine learning">Study machine learning <span aria-hidden="true">↗</span></button>
+        <button type="button" data-example="Organize project files">Organize project files <span aria-hidden="true">↗</span></button>
+      </div>
+    {% endif %}
+  </aside>
+</div>
+
+<section class="panel task-panel" id="tasks" aria-labelledby="task-heading">
+  <div class="task-header">
+    <div><h2 id="task-heading">My tasks</h2><p>{{ tasks|length }} shown of {{ total }}</p></div>
+    <nav class="tabs" aria-label="Filter by status">
+      {% for option, label in [('all', 'All'), ('active', 'Active'), ('completed', 'Completed')] %}
+        <a {% if status == option %}aria-current="page"{% endif %}
+           href="{{ url_for('dashboard', status=option, category=category, q=query) }}#tasks">{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+  <form class="filters" action="{{ url_for('dashboard') }}#tasks" method="get">
+    <input type="hidden" name="status" value="{{ status }}">
+    <input type="search" name="q" value="{{ query }}" aria-label="Search tasks" placeholder="Search tasks" maxlength="{{ max_title }}">
+    <select name="category" aria-label="Filter by category">
+      <option value="">All categories</option>
+      {% for value in categories %}<option {% if category == value %}selected{% endif %}>{{ value }}</option>{% endfor %}
+    </select>
+    <button class="button secondary" type="submit">Filter</button>
+  </form>
+  {% if tasks %}
+    <ul class="task-list">
+      {% for task in tasks %}
+        <li id="task-{{ task.id }}" class="task-row{% if task.completed %} done{% endif %}">
+          <form method="post" action="{{ url_for('set_status', task_id=task.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="completed" value="{{ 0 if task.completed else 1 }}">
+            <button class="task-check" aria-label="{{ 'Reopen' if task.completed else 'Complete' }} {{ task.title }}" title="{{ 'Reopen' if task.completed else 'Complete' }} task">
+              {% if task.completed %}<span aria-hidden="true">✓</span>{% endif %}
+            </button>
+          </form>
+          <div class="task-info">
+            <strong>{{ task.title }}</strong>
+            <div class="task-meta">
+              <span class="tag">{{ task.category }}</span>
+              <span class="tag {{ task.priority|lower }}">{{ task.priority }}</span>
+              <span {% if task.due_date and task.due_date < today.isoformat() and not task.completed %}class="overdue"{% endif %}>
+                {{ date_label(task.due_date, today) }}
+              </span>
+            </div>
+          </div>
+          <a class="button secondary edit-link" href="{{ url_for('edit_task', task_id=task.id) }}" aria-label="Edit {{ task.title }}">Edit</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty">
+      <span aria-hidden="true">✓</span>
+      {% if total %}
+        <strong>No matching tasks</strong><p><a href="{{ url_for('dashboard') }}#tasks">Clear filters</a> to see your task list.</p>
+      {% else %}
+        <strong>No tasks yet</strong><p>Add your first task to start planning.</p>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
