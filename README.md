@@ -1,6 +1,6 @@
-# Smart AI Task Manager
+# Checdis
 
-A single-user Flask dashboard that predicts a task's category and priority, suggests a deadline, and recommends which open task to start next. Tasks live in SQLite. The models run locally.
+Checdis is a mobile-first Flask task manager with an installable home-screen experience. Users create accounts with private task lists. It predicts task categories and priorities, suggests deadlines and stores tasks in SQLite.
 
 ## Run locally
 
@@ -13,7 +13,9 @@ python -m pip install -r requirements.txt
 python -m flask --app app run
 ```
 
-On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell. Open [the local dashboard](http://127.0.0.1:5000).
+On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell. Open [Checdis](http://127.0.0.1:5000). On a supported mobile browser, use the browser menu to add Checdis to your home screen.
+
+The first account created in an existing database receives its previously saved tasks. New accounts only see tasks they create.
 
 Type a task and select **Analyze task** to preview its predictions. You can edit them in **Task details** before saving. **Add task** also predicts any fields you leave on Auto-detect. Edit, complete, reopen or delete tasks from the dashboard. Filter by status, category or title.
 
@@ -29,7 +31,7 @@ Type a task and select **Analyze task** to preview its predictions. You can edit
 - The deadline parser recognizes ISO dates, today, tonight, tomorrow, the day after tomorrow, weekdays, and phrases such as “in 3 days” and “in 2 weeks.” It otherwise estimates 1, 3 or 7 days for high, medium or low priority. The deadline can be edited or removed.
 - Recommendations rank open tasks by overdue and imminent deadlines first, then by priority and deadline. Completed tasks drop out of the recommendations.
 
-Set `TASK_TIMEZONE` to an IANA time zone to change the default of `Africa/Lagos`. Set `TASK_DATABASE` to use another database location. The default is `instance/tasks.sqlite3`.
+Set `TASK_TIMEZONE` to an IANA time zone to change the default of `Africa/Lagos`. Set `TASK_DATABASE` to use another database location. The default is `instance/tasks.sqlite3`. For an HTTPS deployment, set a stable random `TASK_SECRET_KEY` and set `TASK_COOKIE_SECURE=true` so session cookies are sent only over HTTPS.
 
 ## Model evaluation
 
@@ -54,7 +56,7 @@ docker volume create smart-task-data
 docker run --rm -p 127.0.0.1:8000:8000 -v smart-task-data:/data smart-ai-task-manager
 ```
 
-Open [the container dashboard](http://127.0.0.1:8000). The named volume keeps tasks across container restarts. The container runs Gunicorn with two workers and a non-root user. Set `TASK_SECRET_KEY` to a stable random value if form sessions need to survive restarts. The app assumes a trusted single-user environment.
+Open [Checdis](http://127.0.0.1:8000). The named volume keeps tasks across container restarts. The container runs Gunicorn with two workers and a non-root user. Set `TASK_SECRET_KEY` to a stable random value if form sessions need to survive restarts. Each account has a private task list. For a public deployment, set a strong persistent `TASK_SECRET_KEY`, enable `TASK_COOKIE_SECURE=true`, and configure durable database storage.
 
 ## References
 

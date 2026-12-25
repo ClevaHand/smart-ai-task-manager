@@ -5,11 +5,19 @@ if (form) {
   const output = document.querySelector("#prediction");
   const preview = document.querySelector("#preview");
   const details = document.querySelector("#task-options");
-  const examples = document.querySelector("#examples");
   const deadline = form.elements.due_date;
   const noDeadline = form.elements.no_deadline;
   const suggested = new Map();
+  const draftKey = "checdis-new-task-draft";
   let revision = 0;
+
+  if (title.value === "") {
+    try {
+      title.value = localStorage.getItem(draftKey) || "";
+    } catch {
+      // Keep the task form available when storage is disabled.
+    }
+  }
 
   function clearSuggestions() {
     revision += 1;
@@ -20,13 +28,32 @@ if (form) {
     output.hidden = true;
   }
 
-  title.addEventListener("input", clearSuggestions);
-  noDeadline.addEventListener("change", () => {
-    deadline.disabled = noDeadline.checked;
+  title.addEventListener("input", () => {
+    clearSuggestions();
+    try {
+      localStorage.setItem(draftKey, title.value);
+    } catch {
+      // Task creation still works when storage is disabled.
+    }
   });
+
+  if (noDeadline) {
+    noDeadline.addEventListener("change", () => {
+      deadline.disabled = noDeadline.checked;
+    });
+  }
+
   for (const field of [form.elements.category, form.elements.priority, deadline]) {
     field.addEventListener("change", () => suggested.delete(field));
   }
+
+  form.addEventListener("submit", () => {
+    try {
+      localStorage.removeItem(draftKey);
+    } catch {
+      // A saved draft is optional.
+    }
+  });
 
   preview.hidden = false;
   preview.addEventListener("click", async () => {
@@ -67,15 +94,4 @@ if (form) {
       preview.disabled = false;
     }
   });
-
-  if (examples) {
-    examples.hidden = false;
-    for (const button of examples.querySelectorAll("[data-example]")) {
-      button.addEventListener("click", () => {
-        clearSuggestions();
-        title.value = button.dataset.example;
-        title.focus();
-      });
-    }
-  }
 }

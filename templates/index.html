@@ -1,121 +1,105 @@
 {% extends 'base.html' %}
-{% from 'fields.html' import task_fields %}
-{% block header %}<a class="header-link" href="#tasks">My tasks</a>{% endblock %}
 {% block content %}
-<section class="intro">
-  <div>
-    <p class="date-line">{{ today_label }}</p>
-    <h1>Task dashboard</h1>
-    <p class="subhead">Capture what needs doing. See what to tackle next.</p>
+<section class="welcome">
+  <p class="date-line">{{ today_label }}</p>
+  <h1>My tasks</h1>
+  <p class="subhead">A little progress goes a long way.</p>
+</section>
+
+<section class="day-card" aria-label="Your task summary">
+  <div class="day-copy">
+    <span class="eyebrow">YOUR DAY</span>
+    <h2>{{ active }} {{ 'task' if active == 1 else 'tasks' }} to do</h2>
+    <p>{% if due_today %}{{ due_today }} due today. Let’s make a start.{% elif active %}You’re all caught up for today.{% else %}Add a task and build some momentum.{% endif %}</p>
   </div>
-  <a href="#task-title" class="button primary">+ New task</a>
+  <span class="day-mark" aria-hidden="true">
+    <svg viewBox="0 0 48 48"><rect x="10" y="9" width="28" height="32" rx="8"/><path d="m17 24 5 5 10-11M18 5h12"/></svg>
+  </span>
 </section>
 
-<section class="stats" aria-label="Task summary">
-  {% for label, value, icon, tone in [
-    ('Total tasks', total, '≡', 'violet'), ('In progress', active, '◷', 'blue'),
-    ('Due today', due_today, '◈', 'amber'), ('Completed', completed, '✓', 'green')
-  ] %}
-    <div class="stat">
-      <span class="stat-icon {{ tone }}" aria-hidden="true">{{ icon }}</span>
-      <div><p>{{ label }}</p><strong>{{ value }}</strong></div>
-    </div>
-  {% endfor %}
-</section>
-
-<div class="workspace">
-  <section class="panel compose" aria-labelledby="compose-heading">
-    <div class="section-heading">
-      <span class="section-icon" aria-hidden="true">✦</span>
-      <div><h2 id="compose-heading">Add a task</h2><p>Get a suggested category, priority and deadline.</p></div>
-    </div>
-    <form action="{{ url_for('create_task') }}" method="post" id="task-form" data-preview-url="{{ url_for('preview') }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-      <label for="task-title">What do you need to do?</label>
-      <textarea name="title" id="task-title" rows="2" required maxlength="{{ max_title }}" placeholder="e.g. Submit my Python assignment tomorrow"></textarea>
-      <details class="options" id="task-options">
-        <summary>Task details</summary>
-        {{ task_fields(categories, priorities) }}
-        <label class="checkbox-label"><input type="checkbox" name="no_deadline" value="1"> No deadline</label>
-      </details>
-      <p id="prediction" class="prediction" role="status" hidden></p>
-      <div class="form-actions">
-        <button type="button" id="preview" class="button secondary" hidden><span aria-hidden="true">✧</span> Analyze task</button>
-        <button type="submit" class="button primary">Add task <span aria-hidden="true">↗</span></button>
-      </div>
-    </form>
-  </section>
-
-  <aside class="focus" aria-labelledby="focus-title">
-    <span class="focus-icon" aria-hidden="true">✦</span>
-    <h2 id="focus-title">Recommended next</h2>
-    {% if focus %}
-      <a class="focus-task" href="{{ url_for('dashboard') }}#task-{{ focus.id }}">{{ focus.title }}</a>
-    {% endif %}
+{% if focus %}
+<section class="recommendation" aria-labelledby="recommendation-heading">
+  <span class="recommendation-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="m12 3 2.1 6.1L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
+  </span>
+  <div class="recommendation-copy">
+    <p class="eyebrow">A GOOD NEXT STEP</p>
+    <h2 id="recommendation-heading">{{ focus.title }}</h2>
     <p>{{ reason }}</p>
-    {% if not total %}
-      <div class="examples" id="examples" hidden>
-        <span>Try an example</span>
-        <button type="button" data-example="Submit my Python assignment tomorrow">Python assignment <span aria-hidden="true">↗</span></button>
-        <button type="button" data-example="Study machine learning">Study machine learning <span aria-hidden="true">↗</span></button>
-        <button type="button" data-example="Organize project files">Organize project files <span aria-hidden="true">↗</span></button>
-      </div>
-    {% endif %}
-  </aside>
-</div>
-
-<section class="panel task-panel" id="tasks" aria-labelledby="task-heading">
-  <div class="task-header">
-    <div><h2 id="task-heading">My tasks</h2><p>{{ tasks|length }} shown of {{ total }}</p></div>
-    <nav class="tabs" aria-label="Filter by status">
-      {% for option, label in [('all', 'All'), ('active', 'Active'), ('completed', 'Completed')] %}
-        <a {% if status == option %}aria-current="page"{% endif %}
-           href="{{ url_for('dashboard', status=option, category=category, q=query) }}#tasks">{{ label }}</a>
-      {% endfor %}
-    </nav>
   </div>
-  <form class="filters" action="{{ url_for('dashboard') }}#tasks" method="get">
-    <input type="hidden" name="status" value="{{ status }}">
-    <input type="search" name="q" value="{{ query }}" aria-label="Search tasks" placeholder="Search tasks" maxlength="{{ max_title }}">
-    <select name="category" aria-label="Filter by category">
-      <option value="">All categories</option>
-      {% for value in categories %}<option {% if category == value %}selected{% endif %}>{{ value }}</option>{% endfor %}
-    </select>
-    <button class="button secondary" type="submit">Filter</button>
-  </form>
+  <a class="recommendation-open" href="{{ url_for('edit_task', task_id=focus.id) }}" aria-label="Open recommended task">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+  </a>
+</section>
+{% endif %}
+
+<section class="task-section" id="tasks" aria-labelledby="tasks-heading">
+  <div class="section-title">
+    <div><h2 id="tasks-heading">Your list</h2><p>{{ tasks|length }} {{ 'task' if tasks|length == 1 else 'tasks' }}</p></div>
+    <a class="text-link" href="{{ url_for('new_task') }}">See new task <span aria-hidden="true">↗</span></a>
+  </div>
+  <nav class="tabs" aria-label="Filter tasks">
+    {% for option, label in [('all', 'All'), ('active', 'To do'), ('completed', 'Done')] %}
+      <a {% if status == option %}aria-current="page"{% endif %}
+        href="{{ url_for('dashboard', status=option, category=category, q=query) }}#tasks">{{ label }}</a>
+    {% endfor %}
+  </nav>
+  <details class="filters">
+    <summary>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+      Find a task
+    </summary>
+    <form action="{{ url_for('dashboard') }}#tasks" method="get">
+      <input type="hidden" name="status" value="{{ status }}">
+      <label>Search by name
+        <input type="search" name="q" value="{{ query }}" placeholder="Search tasks" maxlength="{{ max_title }}">
+      </label>
+      <label>Category
+        <select name="category">
+          <option value="">All categories</option>
+          {% for value in categories %}<option value="{{ value }}" {% if category == value %}selected{% endif %}>{{ value }}</option>{% endfor %}
+        </select>
+      </label>
+      <button class="button secondary" type="submit">Apply filters</button>
+      {% if query or category %}<a class="clear-filters" href="{{ url_for('dashboard', status=status) }}#tasks">Clear</a>{% endif %}
+    </form>
+  </details>
+
   {% if tasks %}
     <ul class="task-list">
       {% for task in tasks %}
-        <li id="task-{{ task.id }}" class="task-row{% if task.completed %} done{% endif %}">
-          <form method="post" action="{{ url_for('set_status', task_id=task.id) }}">
+        <li id="task-{{ task.id }}" class="task-card{% if task.completed %} done{% endif %}">
+          <form method="post" action="{{ url_for('set_status', task_id=task.id) }}" class="complete-form">
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <input type="hidden" name="completed" value="{{ 0 if task.completed else 1 }}">
-            <button class="task-check" aria-label="{{ 'Reopen' if task.completed else 'Complete' }} {{ task.title }}" title="{{ 'Reopen' if task.completed else 'Complete' }} task">
-              {% if task.completed %}<span aria-hidden="true">✓</span>{% endif %}
+            <button class="task-check" aria-label="{{ 'Reopen' if task.completed else 'Complete' }} {{ task.title }}">
+              {% if task.completed %}
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+              {% endif %}
             </button>
           </form>
-          <div class="task-info">
+          <div class="task-copy">
             <strong>{{ task.title }}</strong>
             <div class="task-meta">
-              <span class="tag">{{ task.category }}</span>
-              <span class="tag {{ task.priority|lower }}">{{ task.priority }}</span>
-              <span {% if task.due_date and task.due_date < today.isoformat() and not task.completed %}class="overdue"{% endif %}>
-                {{ date_label(task.due_date, today) }}
-              </span>
+              <span>{{ task.category }}</span><i aria-hidden="true"></i>
+              <span {% if task.due_date and task.due_date < today.isoformat() and not task.completed %}class="overdue"{% endif %}>{{ date_label(task.due_date, today) }}</span>
             </div>
           </div>
-          <a class="button secondary edit-link" href="{{ url_for('edit_task', task_id=task.id) }}" aria-label="Edit {{ task.title }}">Edit</a>
+          <span class="priority-dot {{ task.priority|lower }}" title="{{ task.priority }} priority" aria-label="{{ task.priority }} priority"></span>
+          <a class="task-open" href="{{ url_for('edit_task', task_id=task.id) }}" aria-label="Edit {{ task.title }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
         </li>
       {% endfor %}
     </ul>
   {% else %}
     <div class="empty">
-      <span aria-hidden="true">✓</span>
-      {% if total %}
-        <strong>No matching tasks</strong><p><a href="{{ url_for('dashboard') }}#tasks">Clear filters</a> to see your task list.</p>
-      {% else %}
-        <strong>No tasks yet</strong><p>Add your first task to start planning.</p>
-      {% endif %}
+      <span class="empty-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>
+      </span>
+      <strong>{% if total %}No tasks here{% else %}Nothing on your list yet{% endif %}</strong>
+      <p>{% if total %}Choose another filter to see your tasks.{% else %}Add a task to get your day moving.{% endif %}</p>
+      {% if not total %}<a class="button primary" href="{{ url_for('new_task') }}">Create your first task</a>{% endif %}
     </div>
   {% endif %}
 </section>

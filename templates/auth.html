@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Create account' if mode == 'register' else 'Sign in' }} · Checdis{% endblock %}
+{% block content %}
+<section class="auth-page">
+  <div class="auth-heading">
+    <span class="form-mark" aria-hidden="true">
+      {% if mode == 'register' %}
+        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6"/></svg>
+      {% else %}
+        <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+      {% endif %}
+    </span>
+    <p class="eyebrow">{{ 'YOUR OWN SPACE' if mode == 'register' else 'WELCOME BACK' }}</p>
+    <h1>{{ 'Create your account' if mode == 'register' else 'Sign in to Checdis' }}</h1>
+    <p class="subhead">
+      {{ 'Your tasks stay in your private account.' if mode == 'register' else 'Pick up where you left off.' }}
+    </p>
+  </div>
+  <section class="form-card auth-card">
+    <form action="{{ url_for('register' if mode == 'register' else 'login') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="username">Username</label>
+      <input class="auth-input" type="text" id="username" name="username" value="{{ username }}" required
+             minlength="3" maxlength="30" pattern="[A-Za-z0-9_.-]{3,30}"
+             autocomplete="username" autocapitalize="none" spellcheck="false">
+      <p class="field-hint">3–30 letters, numbers, dots, dashes or underscores.</p>
+      <label for="password" class="password-label">Password</label>
+      <input class="auth-input" type="password" id="password" name="password" required
+             minlength="{{ min_password_length }}" maxlength="256"
+             autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}">
+      {% if mode == 'register' %}<p class="field-hint">Use at least {{ min_password_length }} characters.</p>{% endif %}
+      <button class="button primary auth-submit" type="submit">
+        {{ 'Create account' if mode == 'register' else 'Sign in' }}
+      </button>
+    </form>
+  </section>
+  <p class="auth-switch">
+    {% if mode == 'register' %}
+      Already have an account? <a href="{{ url_for('login') }}">Sign in</a>
+    {% else %}
+      New to Checdis? <a href="{{ url_for('register') }}">Create an account</a>
+    {% endif %}
+  </p>
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% from 'fields.html' import task_fields %}
+{% block title %}New task · Checdis{% endblock %}
+{% block content %}
+<section class="form-page">
+  <a class="back-link" href="{{ url_for('dashboard') }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    Back to my tasks
+  </a>
+  <div class="form-heading">
+    <span class="form-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </span>
+    <p class="eyebrow">A FRESH START</p>
+    <h1>Create a task</h1>
+    <p class="subhead">Write it down. Checdis will help with the rest.</p>
+  </div>
+  <section class="form-card">
+    <form action="{{ url_for('create_task') }}" method="post" id="task-form" data-preview-url="{{ url_for('preview') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="task-title">What needs to get done?</label>
+      <textarea name="title" id="task-title" rows="3" required maxlength="{{ max_title }}" placeholder="e.g. Submit my Python assignment tomorrow"></textarea>
+      <p class="field-hint">A few details help Checdis make a better suggestion.</p>
+      <details class="options" id="task-options">
+        <summary>
+          <span class="summary-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+          </span>
+          Category, priority &amp; deadline
+          <svg class="summary-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        {{ task_fields(categories, priorities) }}
+        <label class="checkbox-label"><input type="checkbox" name="no_deadline" value="1"> No deadline</label>
+      </details>
+      <p id="prediction" class="prediction" role="status" hidden></p>
+      <div class="form-actions">
+        <button type="button" id="preview" class="button secondary" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg>
+          Analyze task
+        </button>
+        <button type="submit" class="button primary submit-button">Create task <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </section>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{
+  "name": "Checdis Task Manager",
+  "short_name": "Checdis",
+  "description": "A calm, smart space for your daily tasks.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f8fc",
+  "theme_color": "#f7faff",
+  "icons": [
+    {
+      "src": "/static/brand/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/brand/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
